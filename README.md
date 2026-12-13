@@ -168,7 +168,7 @@ to click those away.
 ## Layers
 
 1. **Display and graphics**: Ubuntu 24.04, Mesa (OpenGL and Vulkan drivers), libglvnd,
-   Xvfb, VirtualGL, ffmpeg, OpenAL. Alpine is avoided: musl breaks LWJGL's native
+   Xvfb, VirtualGL, ffmpeg with the VA-API drivers for AMD (Mesa) and Intel (iHD), OpenAL. Alpine is avoided: musl breaks LWJGL's native
    libraries and NVIDIA's driver libraries.
 2. **Launcher**: Java 21 and 25, HeadlessMC (version 3 runs on Java 25), the entrypoint.
 

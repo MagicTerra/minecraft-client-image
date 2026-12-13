@@ -11,7 +11,7 @@ RUN apt-get update \
       xvfb x11-utils mesa-utils \
       libgl1 libglx-mesa0 libegl1 libegl-mesa0 libgl1-mesa-dri libgbm1 \
       libxcursor1 libxrandr2 libxi6 libxinerama1 libxxf86vm1 libxkbcommon0 libxtst6 \
-      libopenal1 pulseaudio-utils pulseaudio ffmpeg mesa-va-drivers \
+      libopenal1 pulseaudio-utils pulseaudio ffmpeg mesa-va-drivers intel-media-va-driver \
       /tmp/virtualgl.deb \
  && rm -rf /var/lib/apt/lists/* /tmp/virtualgl.deb
 
