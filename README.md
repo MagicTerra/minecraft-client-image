@@ -6,7 +6,8 @@ mod inside the game. It uses the GPU when the host has one and falls back to sof
 rendering when it does not, and it can stream the screen.
 
 Status: 1.21.1 and 26.1.2 with Fabric run in it on an AMD GPU with an offline account, and
-1.21.1 with a Microsoft account in a singleplayer world; software rendering and the screen
+1.21.1 with a Microsoft account in a singleplayer world; 1.21.1 reaches the title screen on an
+Intel UHD 630 and on an NVIDIA RTX 3090 under Kubernetes; software rendering and the screen
 stream are checked with 1.21.1. See [what is still to check](#still-to-check).
 
 ## Images
@@ -133,7 +134,17 @@ Arguments after the image name run on the virtual display instead of the game, w
 the renderer in use: `docker run --rm … ghcr.io/magicterra/minecraft-client-image glxinfo -B`.
 
 NVIDIA host (with the NVIDIA Container Toolkit): replace the device and group lines with
-`--gpus all -e NVIDIA_DRIVER_CAPABILITIES=graphics,utility,display`.
+`--gpus all -e NVIDIA_DRIVER_CAPABILITIES=graphics,utility,display,video`. The image carries no
+NVIDIA library: the toolkit mounts the host's, so the host needs the driver's OpenGL part
+(on Ubuntu `libnvidia-gl-<branch>`) of exactly the running driver's version, and for NVENC
+the encoder part (`libnvidia-encode-<branch>`). A host with only the compute packages, as GPU
+servers often have, falls back to software rendering; without the encoder the stream is
+encoded on the CPU.
+
+Kubernetes: without a device plugin, an Intel or AMD GPU is reachable through a `hostPath`
+volume of `/dev/dri` in a privileged container whose `supplementalGroups` hold the host's
+`video` and `render` group ids (`ls -ln /dev/dri` on the node). For NVIDIA, use the node's
+NVIDIA runtime class and the same `NVIDIA_DRIVER_CAPABILITIES`.
 
 No GPU: leave the device lines out; `auto` picks software rendering. It uses every core it
 can get (13 in one test), so limit it with `--cpus`.
@@ -175,7 +186,7 @@ to click those away.
 ## Still to check
 
 1. NeoForge.
-2. An NVIDIA host.
+2. Stream encoding on NVIDIA (NVENC) and Intel (VA-API) hosts.
 3. Joining a server with `SERVER`, with an offline and with a Microsoft account.
 4. An image per game version with the client, libraries and assets downloaded ahead, so a
    fresh container starts without a download.
