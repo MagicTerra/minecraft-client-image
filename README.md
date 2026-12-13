@@ -8,7 +8,7 @@ rendering when it does not, and it can stream the screen.
 Status: 1.21.1 and 26.1.2 with Fabric run in it on an AMD GPU with an offline account, and
 1.21.1 with a Microsoft account in a singleplayer world; 1.21.1 reaches the title screen on an
 Intel UHD 630 and on an NVIDIA RTX 3090 under Kubernetes; software rendering and the screen
-stream are checked with 1.21.1. See [what is still to check](#still-to-check).
+stream are checked with 1.21.1.
 
 ## Images
 
@@ -182,14 +182,6 @@ to click those away.
    Xvfb, VirtualGL, ffmpeg with the VA-API drivers for AMD (Mesa) and Intel (iHD), OpenAL. Alpine is avoided: musl breaks LWJGL's native
    libraries and NVIDIA's driver libraries.
 2. **Launcher**: Java 21 and 25, HeadlessMC (version 3 runs on Java 25), the entrypoint.
-
-## Still to check
-
-1. NeoForge.
-2. Stream encoding on NVIDIA (NVENC) and Intel (VA-API) hosts.
-3. Joining a server with `SERVER`, with an offline and with a Microsoft account.
-4. An image per game version with the client, libraries and assets downloaded ahead, so a
-   fresh container starts without a download.
 
 ## License
 
